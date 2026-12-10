@@ -23,8 +23,6 @@
 <body data-bs-spy="scroll" data-bs-target="#navbar-main" data-bs-root-margin="0px 0px -40%">
   <a class="visually-hidden-focusable skip-link" href="#main">Skip to content</a>
 
-
-
   <!-- ==== HEADERWRAP ==== -->
   <header id="home-section">
     <div id="headerwrap">
@@ -101,100 +99,53 @@
       </div>
     </section>
 
-    <!-- ==== PORTFOLIO ==== -->
-    <section id="portfolio">
-      <div class="container">
-        <div class="row">
-          <div class="col-12">
-            <h2 class="text-center">What Special</h2>
-            <hr>
-          </div>
-          <div class="col-lg-8 offset-lg-2 text-center">
-            <p class="large">Here are our special items for our special customers!</p>
-          </div>
+
+<div class="row g-4">
+
+
+
+<?php 
+
+foreach ($products as $product): ?>
+
+    <div class="col-md-4">
+        <div class="grid overlay">
+            <figure>
+     <!-- htmlspecialchars==> Security Protection Against XSS (Cross-Site Scripting) -->
+                <img
+                    class="img-fluid"
+                    src="assets/img/portfolio/<?php echo htmlspecialchars($product['image']); ?>"
+                    width="600"
+                    height="400"
+                    alt="<?php echo htmlspecialchars($product['name']); ?>"
+                    loading="lazy"
+                >
+
+                <figcaption>
+
+                    <h5>
+                        <?php echo htmlspecialchars($product['name']); ?>
+                    </h5>
+
+                    <button
+                        type="button"
+                        class="btn btn-details"
+                        data-bs-toggle="modal"
+                        data-bs-target="#itemModal"
+                        data-description="<?php echo htmlspecialchars($product['description'], ENT_QUOTES, 'UTF-8'); ?>"
+                    >
+                        More Details
+                    </button>
+
+                </figcaption>
+            </figure>
         </div>
+    </div>
 
-        <div class="row g-4">
-          <!-- PORTFOLIO ITEM 1 -->
-          <div class="col-md-4">
-            <div class="grid overlay">
-              <figure>
-                <img class="img-fluid" src="assets/img/portfolio/folio01.jpg" width="600" height="400" alt="Chocolate cake" loading="lazy">
-                <figcaption>
-                  <h5>Chocolate Cake</h5>
-                  <button type="button" class="btn btn-details" data-bs-toggle="modal" data-bs-target="#itemModal" data-description="A cake flavored with chocolate and vanilla. We are sure it will be your favorite!">More Details</button>
-                </figcaption>
-              </figure>
-            </div>
-          </div>
+<?php endforeach; ?>
 
-          <!-- PORTFOLIO ITEM 2 -->
-          <div class="col-md-4">
-            <div class="grid overlay">
-              <figure>
-                <img class="img-fluid" src="assets/img/portfolio/folio02.jpg" width="600" height="400" alt="Rose cake" loading="lazy">
-                <figcaption>
-                  <h5>Rose Cake</h5>
-                  <button type="button" class="btn btn-details" data-bs-toggle="modal" data-bs-target="#itemModal" data-description="Going on a date? Take this and you will thank us later!">More Details</button>
-                </figcaption>
-              </figure>
-            </div>
-          </div>
+</div>
 
-          <!-- PORTFOLIO ITEM 3 -->
-          <div class="col-md-4">
-            <div class="grid overlay">
-              <figure>
-                <img class="img-fluid" src="assets/img/portfolio/folio03.jpg" width="600" height="400" alt="Cookies" loading="lazy">
-                <figcaption>
-                  <h5>Cookies</h5>
-                  <button type="button" class="btn btn-details" data-bs-toggle="modal" data-bs-target="#itemModal" data-description="Who doesn't love some delicious cookies with warm milk!">More Details</button>
-                </figcaption>
-              </figure>
-            </div>
-          </div>
-
-          <!-- PORTFOLIO ITEM 4 -->
-          <div class="col-md-4">
-            <div class="grid overlay">
-              <figure>
-                <img class="img-fluid" src="assets/img/portfolio/folio04.jpg" width="474" height="304" alt="Green tea" loading="lazy">
-                <figcaption>
-                  <h5>Green Tea</h5>
-                  <button type="button" class="btn btn-details" data-bs-toggle="modal" data-bs-target="#itemModal" data-description="Ready for the best green tea you will ever have!">More Details</button>
-                </figcaption>
-              </figure>
-            </div>
-          </div>
-
-          <!-- PORTFOLIO ITEM 5 -->
-          <div class="col-md-4">
-            <div class="grid overlay">
-              <figure>
-                <img class="img-fluid" src="assets/img/portfolio/folio05.jpg" width="600" height="400" alt="Nescafé" loading="lazy">
-                <figcaption>
-                  <h5>Nescafé</h5>
-                  <button type="button" class="btn btn-details" data-bs-toggle="modal" data-bs-target="#itemModal" data-description="Make Your Day Tastier with one cup of Nescafé!">More Details</button>
-                </figcaption>
-              </figure>
-            </div>
-          </div>
-
-          <!-- PORTFOLIO ITEM 6 -->
-          <div class="col-md-4">
-            <div class="grid overlay">
-              <figure>
-                <img class="img-fluid" src="assets/img/portfolio/folio06.jpg" width="600" height="400" alt="Cappuccino" loading="lazy">
-                <figcaption>
-                  <h5>Cappuccino</h5>
-                  <button type="button" class="btn btn-details" data-bs-toggle="modal" data-bs-target="#itemModal" data-description="A light, foamy cappuccino is a beloved drink for many coffee enthusiasts!">More Details</button>
-                </figcaption>
-              </figure>
-            </div>
-          </div>
-        </div>
-      </div>
-    </section>
 
     <!-- ==== TEAM MEMBERS ==== -->
     <section id="team">

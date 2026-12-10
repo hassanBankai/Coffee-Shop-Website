@@ -17,7 +17,14 @@
 
     <?php require_once __DIR__ . '/navbar.php'; ?>
 
-    <?php require_once $content; ?>
+    <?php 
+    
+        if (isset($content)) {
+            require_once $content;
+        } else {
+            echo "Content file is not defined.";
+        }
+    ?>
 
     <?php require_once __DIR__ . '/footer.php'; ?>
 
