@@ -23,29 +23,7 @@
 <body data-bs-spy="scroll" data-bs-target="#navbar-main" data-bs-root-margin="0px 0px -40%">
   <a class="visually-hidden-focusable skip-link" href="#main">Skip to content</a>
 
-  <!-- ==== NAVBAR ==== -->
-  <div id="navbar-main">
-    <nav class="navbar navbar-expand-lg fixed-top" aria-label="Main navigation">
-      <div class="container">
-        <a class="navbar-brand logo" href="#home-section">
-          <img src="assets/img/logo.png" width="221" height="46" alt="Coffee Shop home">
-        </a>
-        <button class="navbar-toggler" type="button" data-bs-toggle="collapse" data-bs-target="#navbarNav" aria-controls="navbarNav" aria-expanded="false" aria-label="Toggle navigation">
-          <span class="navbar-toggler-icon"></span>
-        </button>
-        <div class="collapse navbar-collapse" id="navbarNav">
-          <ul class="navbar-nav ms-auto">
-            <li class="nav-item"><a class="nav-link" href="#home-section">Welcome</a></li>
-            <li class="nav-item"><a class="nav-link" href="#services">We Offer</a></li>
-            <li class="nav-item"><a class="nav-link" href="#about">Our Shop</a></li>
-            <li class="nav-item"><a class="nav-link" href="#portfolio">Special</a></li>
-            <li class="nav-item"><a class="nav-link" href="#team">Chef Team</a></li>
-            <li class="nav-item"><a class="nav-link" href="#contact">Get In Touch</a></li>
-          </ul>
-        </div>
-      </div>
-    </nav>
-  </div>
+
 
   <!-- ==== HEADERWRAP ==== -->
   <header id="home-section">
@@ -332,24 +310,7 @@
     </section>
   </main>
 
-  <!-- ==== FOOTER ==== -->
-  <footer id="footerwrap">
-    <div class="container">
-      <div class="row align-items-center">
-        <div class="col-md-8">
-          <span class="copyright">Copyright 2026 Design by Section 3</span>
-        </div>
-        <div class="col-md-4">
-          <ul class="list-inline social-buttons">
-            <li class="list-inline-item"><a href="#" aria-label="X (Twitter)"><i class="fa-brands fa-x-twitter" aria-hidden="true"></i></a></li>
-            <li class="list-inline-item"><a href="#" aria-label="Facebook"><i class="fa-brands fa-facebook-f" aria-hidden="true"></i></a></li>
-            <li class="list-inline-item"><a href="#" aria-label="Instagram"><i class="fa-brands fa-instagram" aria-hidden="true"></i></a></li>
-            <li class="list-inline-item"><a href="#" aria-label="LinkedIn"><i class="fa-brands fa-linkedin-in" aria-hidden="true"></i></a></li>
-          </ul>
-        </div>
-      </div>
-    </div>
-  </footer>
+  
 
   <!-- ==== ITEM DETAILS MODAL (one shared modal, filled from the clicked card by custom-scripts.js) ==== -->
   <div class="modal fade" id="itemModal" tabindex="-1" aria-labelledby="itemModalLabel" aria-hidden="true">
