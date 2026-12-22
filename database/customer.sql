@@ -18,8 +18,6 @@ CREATE TABLE IF NOT EXISTS customer (
     password         VARCHAR(255)     NOT NULL, -- added for login Process
     PRIMARY KEY (id),
     UNIQUE KEY (email),            -- the same customer is never saved twice
-    UNIQUE KEY (phone_number),     -- one reservation for each phone number
-    UNIQUE KEY (table_reserved),   -- a table is reserved by one customer only
     UNIQUE KEY (order_id)          -- two customers never share an order id
 ) ENGINE=InnoDB DEFAULT CHARSET=utf8mb4 COLLATE=utf8mb4_unicode_ci;
 CREATE TABLE IF NOT EXISTS product (
@@ -34,8 +32,10 @@ CREATE TABLE IF NOT EXISTS product (
 CREATE TABLE IF NOT EXISTS orders (
     id           INT UNSIGNED NOT NULL AUTO_INCREMENT,
     customer_id  INT UNSIGNED NOT NULL,
+    table_reserved TINYINT UNSIGNED NULL,   -- table number of this order
     order_date   DATE         NOT NULL,
     PRIMARY KEY (id),
+    UNIQUE KEY (table_reserved), -- a table is reserved only once
     FOREIGN KEY (customer_id) REFERENCES customer (id)
 ) ENGINE=InnoDB DEFAULT CHARSET=utf8mb4 COLLATE=utf8mb4_unicode_ci;
 

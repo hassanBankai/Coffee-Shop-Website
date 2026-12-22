@@ -22,10 +22,10 @@ class OrderModel
         mysqli_begin_transaction($this->db);
 
         try {
-            $customerId = $customerModel->save($name, $phone, $email, $table);
-            $orderId = $this->addOrder($customerId);
+            $customerId = $customerModel->findOrCreate($name, $phone, $email);
+            $orderId = $this->addOrder($customerId, $table);
             $this->addItems($orderId, $items);
-            $customerModel->setOrderId($customerId, $orderId);
+            $customerModel->setReservation($customerId, $table, $orderId);
 
             mysqli_commit($this->db);
         } catch (Throwable $e) {
@@ -36,13 +36,25 @@ class OrderModel
         return $orderId;
     }
 
-    // Adds a row to the orders table and returns its id
-    private function addOrder($customerId)
+    // True if any order already has this table
+    public function isTableReserved($table)
     {
-        $query = "INSERT INTO orders (customer_id, order_date) VALUES (?, CURDATE())";
+        $stmt = mysqli_prepare($this->db, "SELECT 1 FROM orders WHERE table_reserved = ? LIMIT 1");
+        mysqli_stmt_bind_param($stmt, "i", $table);
+        mysqli_stmt_execute($stmt);
+        $found = mysqli_stmt_get_result($stmt)->num_rows > 0;
+        mysqli_stmt_close($stmt);
+
+        return $found;
+    }
+
+    // Adds a row to the orders table and returns its id
+    private function addOrder($customerId, $table)
+    {
+        $query = "INSERT INTO orders (customer_id, table_reserved, order_date) VALUES (?, ?, CURDATE())";
 
         $stmt = mysqli_prepare($this->db, $query);
-        mysqli_stmt_bind_param($stmt, "i", $customerId);
+        mysqli_stmt_bind_param($stmt, "ii", $customerId, $table);
         mysqli_stmt_execute($stmt);
         mysqli_stmt_close($stmt);
 

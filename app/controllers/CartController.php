@@ -134,19 +134,13 @@ class CartController
         return $errors;
     }
 
-    // Rejects an email, a phone number or a table that already has a reservation
+    // The same person can reserve many tables, but a table can be reserved only once
     private function getDuplicateErrors($form)
     {
-        $customerModel = new CustomerModel();
+        $orderModel = new OrderModel();
         $errors = [];
 
-        if ($customerModel->emailExists($form['email'])) {
-            $errors[] = 'This email already has a reservation.';
-        }
-        if ($customerModel->phoneExists($form['phone'])) {
-            $errors[] = 'This phone number already has a reservation.';
-        }
-        if ($customerModel->tableExists($form['table'])) {
+        if ($orderModel->isTableReserved($form['table'])) {
             $errors[] = 'Table ' . $form['table'] . ' is already reserved, please choose another table.';
         }
 
