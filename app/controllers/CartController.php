@@ -2,21 +2,22 @@
 require_once dirname(__DIR__, 2) . '/core/constants/Dir.php';
 require_once dirname(__DIR__, 2) . Dir::PRODUCTMODEL;
 require_once dirname(__DIR__, 2) . Dir::ORDERMODEL;
-require_once dirname(__DIR__, 2) . Dir::CUSTOMERMODEL;
+require_once dirname(__DIR__, 2) . Dir::CUSTOMER_MODEL;
 
 class CartController
 {
-    // Number of tables the customer can choose from
+    // Number of tables a customer can choose from
     private const TABLES_COUNT = 10;
 
     // Most pieces of one product in an order
     private const MAX_QUANTITY = 99;
 
-    // Opens the cart page. A POST request is the checkout form.
     public function index()
     {
-        if (session_status() === PHP_SESSION_NONE) {
-            session_start();
+        // Only logged-in customers can reserve a table
+        if (!isset($_SESSION['customer'])) {
+            header('Location: ?page=login');
+            exit;
         }
 
         if ($_SERVER['REQUEST_METHOD'] === 'POST') {
@@ -28,16 +29,27 @@ class CartController
         }
     }
 
-    // Shows the cart and the checkout form, with the errors and the values the customer typed
-    private function showCart($errors = [], $form = [])
+    // Shows the cart and the checkout form.
+    // $posted holds the values the customer sent (after an error); otherwise they come from the account.
+    private function showCart($errors = [], $table = 0, $posted = null)
     {
+        if ($posted === null) {
+            $customer = (new CustomerModel())->findById($_SESSION['customer']['id']);
+            $posted = [
+                'name' => $customer['name'],
+                'phone' => $customer['phone_number'],
+                'email' => $customer['email'],
+            ];
+        }
+
+        $form = $posted + ['table' => $table];
         $tablesCount = self::TABLES_COUNT;
 
         $content = dirname(__DIR__, 2) . Dir::CART;
         require_once dirname(__DIR__, 2) . Dir::MAIN_LAYOUT;
     }
 
-    // Shows the final message once, a refresh opens the cart page again
+    // Shows the confirmation once. A refresh of the page shows the cart again.
     private function showSuccess()
     {
         $order = $_SESSION['order'];
@@ -47,44 +59,60 @@ class CartController
         require_once dirname(__DIR__, 2) . Dir::MAIN_LAYOUT;
     }
 
-    // Checks the form, saves the order, then redirects so a refresh cannot send it twice
+    // Saves the customer's details and the order, then redirects so a refresh cannot send it twice
     private function checkout()
     {
+        $customerId = $_SESSION['customer']['id'];
         $form = [
             'name' => trim($_POST['name'] ?? ''),
-            'phone' => preg_replace('/[\s-]/', '', $_POST['phone'] ?? ''),
-            'email' => trim($_POST['email'] ?? ''),
-            'table' => (int) ($_POST['table'] ?? 0),
+            'phone' => trim($_POST['phone'] ?? ''),
+            'email' => strtolower(trim($_POST['email'] ?? '')),
         ];
-        $errors = [];
+        $table = (int) ($_POST['table'] ?? 0);
 
         try {
-            $productModel = new ProductModel();
-            $prices = array_column($productModel->getAll(), 'price', 'id');
-            $items = $this->readItems($_POST['items'] ?? '', $prices);
-            $errors = $this->validate($form, $items);
+            $customerModel = new CustomerModel();
+            $orderModel = new OrderModel();
 
+            $prices = array_column((new ProductModel())->getAll(), 'price', 'id');
+            $items = $this->readItems($_POST['items'] ?? '', $prices);
+
+            $errors = $this->validate($form, $table, $items);
+
+            // The email must not belong to another account
             if (empty($errors)) {
-                $errors = $this->getDuplicateErrors($form);
+                $owner = $customerModel->findByEmail($form['email']);
+                if ($owner && (int) $owner['id'] !== (int) $customerId) {
+                    $errors[] = 'This email is already used by another account.';
+                }
+            }
+
+            if (empty($errors) && $orderModel->isTableReserved($table)) {
+                $errors[] = 'Table ' . $table . ' is already reserved, please choose another table.';
             }
 
             if (empty($errors)) {
-                $orderModel = new OrderModel();
-                $orderId = $orderModel->place($form['name'], $form['phone'], $form['email'], $form['table'], $items);
+                $customerModel->updateDetails($customerId, $form['name'], $form['phone'], $form['email']);
+                $_SESSION['customer']['name'] = $form['name'];
+                $_SESSION['customer']['email'] = $form['email'];
+
+                $orderId = $orderModel->place($customerId, $table, $items);
 
                 $_SESSION['order'] = [
                     'id' => $orderId,
-                    'table' => $form['table'],
+                    'table' => $table,
                     'total' => $this->getTotal($items, $prices),
                 ];
                 header('Location: index.php?page=cart&done=1');
                 exit;
             }
         } catch (Exception $e) {
-            $errors[] = 'We could not process your order, please try again.';
+            // The real error goes to the server log; the customer sees a short message
+            error_log($e->getMessage());
+            $errors = ['We could not process your order, please try again.'];
         }
 
-        $this->showCart($errors, $form);
+        $this->showCart($errors, $table, $form);
     }
 
     // Turns the cart sent by the browser into [product id => quantity].
@@ -110,21 +138,21 @@ class CartController
         return $items;
     }
 
-    // Returns a list of error messages, empty when the form is valid
-    private function validate($form, $items)
+    // Returns the error messages for the form and the cart. Empty when valid.
+    private function validate($form, $table, $items)
     {
         $errors = [];
 
-        if ($form['name'] === '') {
+        if ($form['name'] === '' || mb_strlen($form['name']) > 255) {
             $errors[] = 'Please enter your name.';
         }
-        if (!preg_match('/^\+?[0-9]{7,15}$/', $form['phone'])) {
+        if (!preg_match('/^\+?[0-9 \-]{7,20}$/', $form['phone'])) {
             $errors[] = 'Please enter a valid phone number.';
         }
-        if (!filter_var($form['email'], FILTER_VALIDATE_EMAIL)) {
+        if (!filter_var($form['email'], FILTER_VALIDATE_EMAIL) || strlen($form['email']) > 255) {
             $errors[] = 'Please enter a valid email.';
         }
-        if ($form['table'] < 1 || $form['table'] > self::TABLES_COUNT) {
+        if ($table < 1 || $table > self::TABLES_COUNT) {
             $errors[] = 'Please choose a table.';
         }
         if (empty($items)) {
@@ -134,20 +162,7 @@ class CartController
         return $errors;
     }
 
-    // The same person can reserve many tables, but a table can be reserved only once
-    private function getDuplicateErrors($form)
-    {
-        $orderModel = new OrderModel();
-        $errors = [];
-
-        if ($orderModel->isTableReserved($form['table'])) {
-            $errors[] = 'Table ' . $form['table'] . ' is already reserved, please choose another table.';
-        }
-
-        return $errors;
-    }
-
-    // Total price of the order, with the prices taken from the database
+    // Total price, with the prices taken from the database
     private function getTotal($items, $prices)
     {
         $total = 0;

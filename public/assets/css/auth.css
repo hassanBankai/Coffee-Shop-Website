@@ -1,489 +1,429 @@
-/* تنسيقات صفحة تسجيل الدخول فقط */
-/* Navbar و Footer بيتم تحميلهم من الـ Shared Layout */
+/* Styles for the login and sign up pages only. The navbar and footer come from the shared layout. */
 
 /* ================= LOGIN PAGE ================= */
 
-/* تنسيق الحاوية الرئيسية لصفحة تسجيل الدخول */
 .login-page {
-    min-height: 720px; /* أقل ارتفاع للصفحة */
-    padding: 50px 20px; /* مسافة داخلية: 50px رأسيًا و20px أفقيًا */
-    display: flex; /* استخدام Flexbox لترتيب العناصر */
-    justify-content: center; /* توسيط الكارت أفقيًا */
-    align-items: flex-start; /* محاذاة الكارت إلى بداية المحور الرأسي */
-    background: #fff; /* خلفية بيضاء */
-    color: #2b1914; /* اللون الافتراضي للنصوص */
-    box-sizing: border-box; /* احتساب الـ padding والـ border ضمن العرض والارتفاع */
+    min-height: 720px;
+    padding: 50px 20px;
+    display: flex;
+    justify-content: center;
+    align-items: flex-start;
+    background: #fff;
+    color: #2b1914;
+    box-sizing: border-box;
    }
-   
-   /* تطبيق box-sizing على كل العناصر داخل صفحة تسجيل الدخول */
-   /* ::before و ::after عناصر وهمية يتم إنشاؤها باستخدام CSS */
+
    .login-page *,
    .login-page *::before,
    .login-page *::after {
     box-sizing: border-box;
    }
-   
+
    /* ================= LOGIN CARD ================= */
-   
-   /* تنسيق الكارت الذي يحتوي على نموذج تسجيل الدخول */
+
    .login-card {
-    width: 100%; /* يأخذ العرض المتاح */
-    max-width: 448px; /* أقصى عرض للكارت */
-    padding: 30px 32px 34px; /* المسافات الداخلية */
-    border: 1px solid #dedede; /* إطار رمادي خفيف */
-    border-radius: 10px; /* تدوير زوايا الكارت */
-    background: #fff; /* خلفية بيضاء */
-    box-shadow: 0 1px 3px rgba(35, 20, 15, 0.03); /* إضافة ظل خفيف */
-    text-align: center; /* توسيط النصوص داخل الكارت */
+    width: 100%;
+    max-width: 448px;
+    padding: 30px 32px 34px;
+    border: 1px solid #dedede;
+    border-radius: 10px;
+    background: #fff;
+    box-shadow: 0 1px 3px rgba(35, 20, 15, 0.03);
+    text-align: center;
    }
-   
+
    /* ================= BRAND ================= */
-   
-   /* تنسيق اسم وشعار الموقع */
+
    .login-brand {
-    display: inline-flex; /* ترتيب الأيقونة واسم الموقع بجانب بعضهما */
-    align-items: center; /* محاذاتهما رأسيًا */
-    justify-content: center; /* توسيط المحتوى أفقيًا */
-    gap: 8px; /* المسافة بين الأيقونة والاسم */
-    color: #2b1914; /* لون النص */
-    font-family: Georgia, "Times New Roman", serif; /* نوع الخط */
-    font-size: 22px; /* حجم الخط */
-    font-style: italic; /* جعل الخط مائلًا */
-    font-weight: 700; /* جعل الخط عريضًا */
-    text-decoration: none; /* إزالة الخط الموجود أسفل الرابط */
-    margin-bottom: 10px; /* مسافة أسفل الشعار */
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    gap: 8px;
+    color: #2b1914;
+    font-family: Georgia, "Times New Roman", serif;
+    font-size: 22px;
+    font-style: italic;
+    font-weight: 700;
+    text-decoration: none;
+    margin-bottom: 10px;
    }
-   
-   /* الحفاظ على نفس لون الشعار عند مرور الماوس عليه */
+
    .login-brand:hover {
     color: #2b1914;
    }
-   
-   /* تنسيق أيقونة فنجان القهوة */
+
    .login-brand-icon {
-    font-size: 23px; /* حجم الأيقونة */
-    font-style: normal; /* إلغاء ميل الأيقونة */
+    font-size: 23px;
+    font-style: normal;
    }
-   
+
    /* ================= LOGIN TITLE ================= */
-   
-   /* تنسيق العنوان الرئيسي داخل الكارت */
+
    .login-card h1 {
-    margin: 0; /* إزالة الهوامش الافتراضية */
-    color: #2b1914; /* لون العنوان */
-    font-size: clamp(30px, 5vw, 38px); /* حجم متجاوب حسب عرض الشاشة */
-    line-height: 1.2; /* ارتفاع السطر بالنسبة لحجم الخط */
-    font-weight: 700; /* جعل الخط عريضًا */
-    letter-spacing: -1.1px; /* تقليل المسافة بين الحروف */
+    margin: 0;
+    color: #2b1914;
+    font-size: clamp(30px, 5vw, 38px);
+    line-height: 1.2;
+    font-weight: 700;
+    letter-spacing: -1.1px;
    }
-   
-   /* تنسيق النص التوضيحي أسفل العنوان */
+
    .login-subtitle {
-    margin: 9px 0 27px; /* الهوامش: أعلى 9px، يمين ويسار 0، أسفل 27px */
-    color: #666; /* لون رمادي للنص */
-    font-size: 14px; /* حجم الخط */
-    line-height: 1.55; /* المسافة بين الأسطر */
+    margin: 9px 0 27px;
+    color: #666;
+    font-size: 14px;
+    line-height: 1.55;
    }
-   
+
    /* ================= LOGIN FORM ================= */
-   
-   /* محاذاة محتويات الفورم إلى اليسار */
+
    .login-form {
     text-align: left;
    }
-   
-   /* تحديد المسافة أسفل كل مجموعة من حقول الإدخال */
+
    .login-field {
     margin-bottom: 18px;
    }
-   
-   /* تنسيق العناوين الموجودة مباشرة داخل login-field */
+
    .login-field > label {
-    display: block; /* جعل العنوان يظهر في سطر مستقل */
-    margin-bottom: 5px; /* مسافة بين العنوان وحقل الإدخال */
-    color: #2b1914; /* لون النص */
-    font-size: 12px; /* حجم الخط */
-    font-weight: 700; /* جعل الخط عريضًا */
+    display: block;
+    margin-bottom: 5px;
+    color: #2b1914;
+    font-size: 12px;
+    font-weight: 700;
    }
-   
-   /* الحاوية التي تجمع أيقونة الإدخال وحقل الكتابة */
+
    .login-input-wrap {
-    min-height: 48px; /* أقل ارتفاع للحاوية */
-    display: flex; /* ترتيب العناصر بجانب بعضها */
-    align-items: center; /* محاذاة العناصر رأسيًا */
-    gap: 10px; /* المسافة بين العناصر */
-    padding: 0 12px; /* مسافة داخلية أفقية */
-    border: 1px solid #d9d9d9; /* إطار رمادي */
-    border-radius: 5px; /* تدوير الزوايا */
-    background: #fff; /* خلفية بيضاء */
-    transition: border-color 0.2s, box-shadow 0.2s; /* تأثير تدريجي عند تغيير الإطار والظل */
+    min-height: 48px;
+    display: flex;
+    align-items: center;
+    gap: 10px;
+    padding: 0 12px;
+    border: 1px solid #d9d9d9;
+    border-radius: 5px;
+    background: #fff;
+    transition: border-color 0.2s, box-shadow 0.2s;
    }
-   
-   /* تغيير شكل الحاوية عند التركيز على أي عنصر داخلها */
+
    .login-input-wrap:focus-within {
-    border-color: #6a4638; /* تغيير لون الإطار */
-    box-shadow: 0 0 0 3px rgba(65, 37, 27, 0.08); /* إضافة ظل حول الحاوية */
+    border-color: #6a4638;
+    box-shadow: 0 0 0 3px rgba(65, 37, 27, 0.08);
    }
-   
-   /* تنسيق أيقونات SVG الموجودة مباشرة داخل حاوية الإدخال */
+
    .login-input-wrap > svg {
-    width: 18px; /* عرض الأيقونة */
-    height: 18px; /* ارتفاع الأيقونة */
-    flex: 0 0 18px; /* تثبيت حجم الأيقونة ومنع تمددها أو انكماشها */
-    fill: none; /* عدم ملء الأيقونة بلون */
-    stroke: #666; /* لون حدود الأيقونة */
-    stroke-width: 1.8; /* سمك الحدود */
-    stroke-linecap: round; /* جعل نهايات الخطوط دائرية */
-    stroke-linejoin: round; /* جعل التقاء الخطوط دائريًا */
+    width: 18px;
+    height: 18px;
+    flex: 0 0 18px;
+    fill: none;
+    stroke: #666;
+    stroke-width: 1.8;
+    stroke-linecap: round;
+    stroke-linejoin: round;
    }
-   
-   /* تنسيق حقول الكتابة الموجودة داخل حاوية الإدخال */
+
    .login-input-wrap input {
-    width: 100%; /* استخدام العرض المتاح */
-    min-width: 0; /* السماح للحقل بالانكماش داخل Flexbox */
-    height: 46px; /* ارتفاع حقل الإدخال */
-    padding: 0; /* إزالة المسافات الداخلية */
-    border: 0; /* إزالة الإطار الافتراضي */
-    outline: 0; /* إزالة إطار التركيز الافتراضي */
-    background: transparent; /* جعل الخلفية شفافة */
-    color: #2b1914; /* لون النص المكتوب */
-    font: inherit; /* وراثة نوع الخط من العنصر الأب */
-    font-size: 14px; /* حجم النص */
+    width: 100%;
+    min-width: 0;
+    height: 46px;
+    padding: 0;
+    border: 0;
+    outline: 0;
+    background: transparent;
+    color: #2b1914;
+    font: inherit;
+    font-size: 14px;
    }
-   
-   /* تنسيق النص الإرشادي داخل حقول الإدخال */
+
    .login-input-wrap input::placeholder {
-    color: #777; /* لون النص الإرشادي */
-    opacity: 1; /* الحفاظ على وضوح اللون */
+    color: #777;
+    opacity: 1;
    }
-   
+
    /* ================= PASSWORD TOGGLE ================= */
-   
-   /* تنسيق زر إظهار وإخفاء كلمة المرور */
+
    .password-toggle {
-    width: 28px; /* عرض الزر */
-    height: 34px; /* ارتفاع الزر */
-    flex: 0 0 28px; /* تثبيت حجم الزر داخل Flexbox */
-    display: grid; /* استخدام Grid لتوسيط الأيقونة */
-    place-items: center; /* توسيط الأيقونة أفقيًا ورأسيًا */
-    padding: 0; /* إزالة المسافات الداخلية */
-    border: 0; /* إزالة الإطار */
-    background: transparent; /* خلفية شفافة */
-    color: #666; /* لون الأيقونة */
-    cursor: pointer; /* تغيير شكل المؤشر عند المرور على الزر */
+    width: 28px;
+    height: 34px;
+    flex: 0 0 28px;
+    display: grid;
+    place-items: center;
+    padding: 0;
+    border: 0;
+    background: transparent;
+    color: #666;
+    cursor: pointer;
    }
-   
-   /* تنسيق أيقونة العين داخل زر إظهار كلمة المرور */
+
    .password-toggle svg {
-    width: 19px; /* عرض الأيقونة */
-    height: 19px; /* ارتفاع الأيقونة */
-    fill: none; /* عدم ملء الأيقونة */
-    stroke: currentColor; /* استخدام لون النص الموجود في الزر */
-    stroke-width: 1.8; /* سمك الحدود */
-    stroke-linecap: round; /* جعل نهايات الخطوط دائرية */
-    stroke-linejoin: round; /* جعل التقاء الخطوط دائريًا */
+    width: 19px;
+    height: 19px;
+    fill: none;
+    stroke: currentColor;
+    stroke-width: 1.8;
+    stroke-linecap: round;
+    stroke-linejoin: round;
    }
-   
+
    /* ================= LOGIN OPTIONS ================= */
-   
-   /* تنسيق صف الخيارات أسفل حقول الإدخال */
+
    .login-options {
-    display: flex; /* وضع الخيارات بجانب بعضها */
-    align-items: center; /* محاذاتها رأسيًا */
-    justify-content: space-between; /* توزيع العناصر على طرفي الصف */
-    gap: 12px; /* المسافة بين العناصر */
-    margin: 1px 0 18px; /* الهوامش */
-    color: #666; /* اللون الافتراضي للنص */
-    font-size: 13px; /* حجم الخط */
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 12px;
+    margin: 1px 0 18px;
+    color: #666;
+    font-size: 13px;
    }
-   
-   /* تنسيق خيار Remember me */
+
    .remember-option {
-    display: inline-flex; /* وضع مربع الاختيار والنص بجانب بعضهما */
-    align-items: center; /* محاذاتهما رأسيًا */
-    gap: 8px; /* المسافة بين المربع والنص */
-    cursor: pointer; /* تغيير شكل المؤشر */
+    display: inline-flex;
+    align-items: center;
+    gap: 8px;
+    cursor: pointer;
    }
-   
-   /* تنسيق مربع الاختيار */
+
    .remember-option input {
-    width: 16px; /* العرض */
-    height: 16px; /* الارتفاع */
-    margin: 0; /* إزالة الهوامش الافتراضية */
-    accent-color: #2b1914; /* لون مربع الاختيار عند تحديده */
+    width: 16px;
+    height: 16px;
+    margin: 0;
+    accent-color: #2b1914;
    }
-   
-   /* تنسيق روابط تسجيل الدخول والتسجيل */
+
    .login-text-link,
    .login-signup a {
-    color: #2b1914; /* لون الرابط */
-    font-weight: 700; /* جعل الخط عريضًا */
-    text-decoration: underline; /* إضافة خط أسفل الرابط */
-    text-underline-offset: 2px; /* إبعاد الخط عن النص */
+    color: #2b1914;
+    font-weight: 700;
+    text-decoration: underline;
+    text-underline-offset: 2px;
    }
-   
+
    /* ================= SUBMIT BUTTON ================= */
-   
-   /* تنسيق زر تسجيل الدخول */
+
    .login-submit {
-    width: 100%; /* جعل الزر يأخذ عرض الكارت بالكامل */
-    min-height: 45px; /* أقل ارتفاع للزر */
-    border: 1px solid #2b1711; /* لون الإطار */
-    border-radius: 2px; /* تدوير بسيط للزوايا */
-    background: #2b1711; /* لون خلفية الزر */
-    color: #fff; /* لون النص */
-    font-size: 13px; /* حجم النص */
-    font-weight: 700; /* جعل النص عريضًا */
-    cursor: pointer; /* تغيير شكل المؤشر */
-    transition: background 0.2s, transform 0.2s; /* تأثير تدريجي للخلفية والحركة */
+    width: 100%;
+    min-height: 45px;
+    border: 1px solid #2b1711;
+    border-radius: 2px;
+    background: #2b1711;
+    color: #fff;
+    font-size: 13px;
+    font-weight: 700;
+    cursor: pointer;
+    transition: background 0.2s, transform 0.2s;
    }
-   
-   /* تغيير لون الزر عند مرور الماوس عليه */
+
    .login-submit:hover {
     background: #43271d;
    }
-   
-   /* تحريك الزر لأسفل قليلًا أثناء الضغط عليه */
+
    .login-submit:active {
     transform: translateY(1px);
    }
-   
+
    /* ================= LOGIN DIVIDER ================= */
-   
-   /* تنسيق الفاصل الموجود بين أجزاء النموذج */
+
    .login-divider {
-    display: flex; /* ترتيب الخط والنص بجانب بعضهم */
-    align-items: center; /* محاذاة العناصر رأسيًا */
-    gap: 12px; /* المسافة بين العناصر */
-    margin: 27px 0 26px; /* الهوامش */
+    display: flex;
+    align-items: center;
+    gap: 12px;
+    margin: 27px 0 26px;
    }
-   
-   /* تنسيق الخطين الموجودين على جانبي النص */
+
    .login-divider span {
-    height: 1px; /* سمك الخط */
-    flex: 1; /* جعل الخط يتمدد ليأخذ المساحة المتاحة */
-    background: #e2e2e2; /* لون الخط */
+    height: 1px;
+    flex: 1;
+    background: #e2e2e2;
    }
-   
-   /* تنسيق النص الموجود في منتصف الفاصل */
+
    .login-divider p {
-    margin: 0; /* إزالة الهوامش الافتراضية */
-    color: #666; /* لون النص */
-    font-size: 11px; /* حجم الخط */
-    white-space: nowrap; /* منع انتقال النص إلى سطر جديد */
+    margin: 0;
+    color: #666;
+    font-size: 11px;
+    white-space: nowrap;
    }
-   
+
    /* ================= SOCIAL LOGIN ================= */
-   
-   /* ترتيب أزرار تسجيل الدخول الاجتماعي في عمودين */
+
    .login-social {
-    display: grid; /* استخدام CSS Grid */
-    grid-template-columns: 1fr 1fr; /* تقسيم المساحة إلى عمودين متساويين */
-    gap: 16px; /* المسافة بين الأزرار */
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 16px;
    }
-   
-   /* تنسيق أزرار تسجيل الدخول باستخدام مواقع التواصل */
+
    .social-button {
-    min-height: 41px; /* أقل ارتفاع للزر */
-    display: flex; /* ترتيب محتويات الزر */
-    align-items: center; /* محاذاة المحتويات رأسيًا */
-    justify-content: center; /* توسيط المحتويات أفقيًا */
-    gap: 9px; /* المسافة بين الأيقونة والنص */
-    border: 1px solid #dedede; /* إطار رمادي */
-    border-radius: 0; /* زوايا مستقيمة */
-    background: #fff; /* خلفية بيضاء */
-    color: #2b1914; /* لون النص والأيقونة */
-    font-size: 12px; /* حجم الخط */
-    font-weight: 600; /* سمك الخط */
-    cursor: pointer; /* تغيير شكل المؤشر */
-    transition: background 0.2s, border-color 0.2s; /* تأثير تدريجي عند تغيير الخلفية والإطار */
+    min-height: 41px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    gap: 9px;
+    border: 1px solid #dedede;
+    border-radius: 0;
+    background: #fff;
+    color: #2b1914;
+    font-size: 12px;
+    font-weight: 600;
+    cursor: pointer;
+    transition: background 0.2s, border-color 0.2s;
    }
-   
-   /* تغيير شكل الزر عند مرور الماوس عليه */
+
    .social-button:hover {
-    border-color: #b9a79f; /* تغيير لون الإطار */
-    background: #faf8f7; /* تغيير لون الخلفية */
+    border-color: #b9a79f;
+    background: #faf8f7;
    }
-   
-   /* تنسيق أيقونات SVG داخل أزرار التواصل الاجتماعي */
+
    .social-button svg {
-    width: 17px; /* عرض الأيقونة */
-    height: 17px; /* ارتفاع الأيقونة */
-    fill: none; /* عدم ملء الأيقونة */
-    stroke: currentColor; /* استخدام لون النص */
-    stroke-width: 1.8; /* سمك الحدود */
-    stroke-linecap: round; /* جعل نهايات الخطوط دائرية */
-    stroke-linejoin: round; /* جعل التقاء الخطوط دائريًا */
+    width: 17px;
+    height: 17px;
+    fill: none;
+    stroke: currentColor;
+    stroke-width: 1.8;
+    stroke-linecap: round;
+    stroke-linejoin: round;
    }
-   
+
    /* ================= SIGN UP LINK ================= */
-   
-   /* تنسيق الجزء السفلي الذي يحتوي على رابط إنشاء حساب */
+
    .login-signup {
-    margin: 24px 0 0; /* مسافة من الأعلى وإزالة الهوامش الجانبية والسفلية */
-    padding-top: 12px; /* مسافة داخلية من الأعلى */
-    border-top: 1px solid #e2e2e2; /* خط فاصل أعلى القسم */
-    color: #666; /* لون النص */
-    font-size: 13px; /* حجم الخط */
+    margin: 24px 0 0;
+    padding-top: 12px;
+    border-top: 1px solid #e2e2e2;
+    color: #666;
+    font-size: 13px;
    }
-   
-   /* إضافة مسافة بين النص ورابط إنشاء الحساب */
+
    .login-signup a {
     margin-left: 4px;
    }
-   
+
    /* ================= RESPONSIVE DESIGN ================= */
-   
-   /* تطبيق التنسيقات التالية على الشاشات التي لا يزيد عرضها عن 575.98px */
+
    @media (max-width: 575.98px) {
-   
-    /* تعديل صفحة تسجيل الدخول لتناسب الشاشات الصغيرة */
+
     .login-page {
-        min-height: auto; /* السماح للارتفاع بالتكيف مع المحتوى */
-        padding: 28px 14px 38px; /* تقليل المسافات الداخلية */
+        min-height: auto;
+        padding: 28px 14px 38px;
     }
-   
-    /* تعديل كارت تسجيل الدخول على الموبايل */
+
     .login-card {
-        max-width: 100%; /* السماح للكارت باستخدام العرض المتاح */
-        padding: 27px 20px 29px; /* تقليل المسافات الداخلية */
+        max-width: 100%;
+        padding: 27px 20px 29px;
     }
-   
-    /* تعديل حجم العنوان الرئيسي */
+
     .login-card h1 {
         font-size: 32px;
     }
-   
-    /* تقليل حجم النص التوضيحي */
+
     .login-subtitle {
         font-size: 13px;
     }
-   
-    /* تقليل المسافة بين أزرار التواصل الاجتماعي */
+
     .login-social {
         gap: 10px;
     }
    }
-   
+
    /* ================= AUTH NAVBAR ================= */
-   
-   /* تنسيق شريط التنقل الخاص بصفحات تسجيل الدخول وإنشاء الحساب */
+
    .login-navbar {
-       width: 100%; /* عرض كامل */
-       min-height: 75px; /* أقل ارتفاع */
-       padding: 15px 7%; /* مسافات داخلية */
-       display: flex; /* استخدام Flexbox */
-       justify-content: space-between; /* توزيع العناصر على الطرفين */
-       align-items: center; /* محاذاة العناصر رأسيًا */
-       background-color: #fff; /* خلفية بيضاء */
-       position: relative; /* تحديد موضع العنصر بالنسبة لمكانه الطبيعي */
-       z-index: 1000; /* تحديد أولوية ظهوره فوق العناصر الأخرى */
-       border-bottom: 1px solid #eee; /* إضافة خط أسفل شريط التنقل */
+       width: 100%;
+       min-height: 75px;
+       padding: 15px 7%;
+       display: flex;
+       justify-content: space-between;
+       align-items: center;
+       background-color: #fff;
+       position: relative;
+       z-index: 1000;
+       border-bottom: 1px solid #eee;
    }
-   
-   /* إزالة الخط أسفل الروابط وجعل الخط عريضًا */
+
    .login-navbar a {
        text-decoration: none;
        font-weight: 600;
    }
-   
+
    /* ================= AUTH HEADER ================= */
-   
-   /* تنسيق الهيدر الخاص بصفحات تسجيل الدخول وإنشاء الحساب */
+
    .login-header {
-       display: flex; /* ترتيب اللوجو والـ Navbar بجانب بعضهما */
-       align-items: center; /* محاذاتهما رأسيًا */
-       justify-content: space-between; /* توزيع العناصر على الطرفين */
-       padding: 20px 40px; /* المسافات الداخلية */
+       display: flex;
+       align-items: center;
+       justify-content: space-between;
+       padding: 20px 40px;
    }
-   
-   /* تنسيق زر الرجوع إلى الصفحة الرئيسية */
+
    .login-navbar .back-home {
-       display: inline-block; /* السماح بتطبيق العرض والارتفاع والمسافات */
-       background-color: #e9af03; /* لون خلفية الزر */
-       color: #fff; /* لون النص */
-       padding: 12px 24px; /* المسافات الداخلية */
-       border-radius: 6px; /* تدوير الزوايا */
-       text-decoration: none; /* إزالة الخط أسفل الرابط */
-       font-weight: 600; /* جعل النص عريضًا */
-       transition: background-color 0.3s ease; /* تأثير تدريجي عند تغيير الخلفية */
-       margin-left: auto; /* دفع الزر إلى أقصى اليسار حسب اتجاه Flexbox */
+       display: inline-block;
+       background-color: #e9af03;
+       color: #fff;
+       padding: 12px 24px;
+       border-radius: 6px;
+       text-decoration: none;
+       font-weight: 600;
+       transition: background-color 0.3s ease;
+       margin-left: auto;
    }
-   
-   /* تغيير لون زر الرجوع عند مرور الماوس عليه */
+
    .login-navbar .back-home:hover {
        background-color: #c99500;
        color: #fff;
    }
-   
+
    /* ================= SIGN UP PAGE ================= */
-   
-   /* تنسيقات إضافية خاصة بصفحة إنشاء الحساب */
-   
-   /* تعديل المسافات العلوية والسفلية لصفحة Sign Up */
+
    .signup-page {
        padding-top: 40px;
        padding-bottom: 40px;
    }
-   
-   /* تحديد أقصى عرض لكارت إنشاء الحساب */
+
    .signup-card {
        max-width: 500px;
    }
-   
-   /* تنسيق عنوان كارت إنشاء الحساب */
+
    .signup-card .login-card-header {
-       text-align: center; /* توسيط العنوان والوصف */
-       margin-bottom: 25px; /* مسافة أسفل الجزء */
+       text-align: center;
+       margin-bottom: 25px;
    }
-   
-   /* تنسيق مجموعات حقول نموذج إنشاء الحساب */
+
    .signup-card .form-group {
-       margin-bottom: 18px; /* مسافة بين كل مجموعة والأخرى */
-       text-align: left; /* محاذاة المحتوى إلى اليسار */
+       margin-bottom: 18px;
+       text-align: left;
    }
-   
-   /* تنسيق عناوين حقول نموذج إنشاء الحساب */
+
    .signup-card .form-group label {
-       display: block; /* جعل كل عنوان في سطر مستقل */
-       margin-bottom: 8px; /* مسافة بين العنوان وحقل الإدخال */
+       display: block;
+       margin-bottom: 8px;
    }
-   
-   /* تنسيق حقول الإدخال داخل نموذج إنشاء الحساب */
+
    .signup-card .form-group input {
-       width: 100%; /* جعل الحقل يأخذ العرض بالكامل */
-       padding: 12px; /* مسافة داخلية */
-       border: 1px solid #ddd; /* إطار رمادي */
-       border-radius: 6px; /* تدوير الزوايا */
-       outline: none; /* إزالة الإطار الافتراضي عند التركيز */
+       width: 100%;
+       padding: 12px;
+       border: 1px solid #ddd;
+       border-radius: 6px;
+       outline: none;
    }
-   
-   /* تغيير لون إطار حقل الإدخال عند الضغط عليه أو التركيز فيه */
+
    .signup-card .form-group input:focus {
        border-color: #e9af03;
    }
-   
-   /* تنسيق قسم الموافقة على الشروط والأحكام */
+
    .signup-terms {
-       margin: 15px 0 20px; /* الهوامش */
+       margin: 15px 0 20px;
    }
-   
-   /* تنسيق النص الموجود بجانب مربع الموافقة */
+
    .signup-terms label {
-       font-size: 14px; /* حجم الخط */
+       font-size: 14px;
    }
-   
-   /* تنسيق الجزء السفلي من كارت إنشاء الحساب */
+
    .signup-footer {
-       text-align: center; /* توسيط النص */
-       margin-top: 20px; /* مسافة من الأعلى */
+       text-align: center;
+       margin-top: 20px;
    }
-   
-   /* تنسيق رابط تسجيل الدخول الموجود أسفل صفحة إنشاء الحساب */
+
    .signup-footer a {
-       color: #e9af03; /* لون الرابط */
-       font-weight: 600; /* جعل الخط عريضًا */
-       text-decoration: none; /* إزالة الخط أسفل الرابط */
+       color: #e9af03;
+       font-weight: 600;
+       text-decoration: none;
    }
 
 /* ---------- Login error message and navbar greeting ---------- */

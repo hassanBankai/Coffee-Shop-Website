@@ -1,213 +1,84 @@
-
 'use strict';
 
 /*
- * بنستخدم JavaScript عادي (Vanilla JS) من غير jQuery.
- *
- * الكود مسؤول عن:
- * 1. تحديد الـ Section الحالي في الصفحة وتفعيل اللينك الخاص بيه في Navbar.
- * 2. إغلاق قائمة الـ Navbar في الشاشات الصغيرة بعد الضغط على أي لينك.
- * 3. عرض بيانات المنتج داخل Modal عند الضغط على زر التفاصيل.
- * 4. التحقق من صحة بيانات الـ Forms قبل الإرسال.
+ * Site scripts (plain JavaScript, no jQuery):
+ * 1. Highlights the navbar link of the section the user is reading.
+ * 2. Closes the mobile navbar after a link is clicked.
+ * 3. Checks Bootstrap forms before they are sent.
+ * The item details are rendered by PHP, so no script is needed for them.
  */
-
-// بنستنى لحد ما الـ HTML يتحمل بالكامل قبل تنفيذ أي JavaScript.
 document.addEventListener('DOMContentLoaded', () => {
 
-    // =========================================
-    // 1. Navbar Active Link
-    // =========================================
+    // 1. Navbar active link
 
-    /*
-     * بنجيب كل الأقسام اللي موجودة في الصفحة.
-     */
     const sections = document.querySelectorAll(
         '#home-section, #services, #about, #portfolio, #team, #contact'
     );
+    const navLinks = document.querySelectorAll('#navbar-main .nav-link');
 
-    // بنجيب كل اللينكات الموجودة في الـ Navbar.
-    const navLinks = document.querySelectorAll(
-        '#navbar-main .nav-link'
-    );
-
-    /*
-     * بنحدد القسم الحالي بناءً على مكانه في الصفحة.
-     *
-     * بنضيف ارتفاع الـ Navbar إلى scrollY
-     * عشان نراعي إن الـ Navbar ثابتة أعلى الشاشة.
-     */
+    // Finds the last section whose top has passed the top of the screen.
+    // The height of the fixed navbar is added so the section is highlighted when it is under the navbar.
     function updateActiveLink() {
-
         const navbar = document.querySelector('#navbar-main nav');
         const navbarHeight = navbar ? navbar.offsetHeight : 0;
-
         const currentPosition = window.scrollY + navbarHeight + 1;
 
+        // Pages without sections (such as the cart) have no active link
         let currentSection = sections[0];
-
-        // الصفحات اللي مفيهاش أقسام (زي صفحة الـ Cart) مفيهاش لينك نشط.
         if (!currentSection) {
             return;
         }
 
-        /*
-         * بنلف على الأقسام ونحدد آخر قسم
-         * وصلنا لبدايته أثناء النزول في الصفحة.
-         */
         sections.forEach((section) => {
-
-            const sectionTop =
-                section.getBoundingClientRect().top + window.scrollY;
-
+            const sectionTop = section.getBoundingClientRect().top + window.scrollY;
             if (currentPosition >= sectionTop) {
                 currentSection = section;
             }
-
         });
 
-        /*
-         * بنضيف active للينك المرتبط بالقسم الحالي،
-         * وبنشيل active من باقي اللينكات.
-         */
         navLinks.forEach((link) => {
-
-            const linkHash = new URL(
-                link.href,
-                window.location.href
-            ).hash;
-
-            link.classList.toggle(
-                'active',
-                linkHash === `#${currentSection.id}`
-            );
-
+            const linkHash = new URL(link.href, window.location.href).hash;
+            link.classList.toggle('active', linkHash === `#${currentSection.id}`);
         });
-
     }
 
-    // بنحدث اللينك النشط أثناء الـ Scroll.
-    window.addEventListener('scroll', updateActiveLink, {
-        passive: true
-    });
-
-    // بنعيد تحديد اللينك عند تغيير حجم الشاشة.
+    window.addEventListener('scroll', updateActiveLink, { passive: true });
     window.addEventListener('resize', updateActiveLink);
-
-    // بنحدد اللينك بعد تحميل الصفحة بالكامل.
     window.addEventListener('load', updateActiveLink);
-
-    // بنحدد اللينك عند فتح الصفحة أو تغيير الـ Hash.
     window.addEventListener('hashchange', updateActiveLink);
-
-    // أول تحديد للينك النشط.
     updateActiveLink();
 
 
-    // =========================================
-    // 2. Navbar Mobile Collapse
-    // =========================================
+    // 2. Mobile navbar: close the menu after a link is clicked
 
     const menu = document.getElementById('navbarNav');
 
     if (menu) {
+        // toggle: false stops Bootstrap from opening or closing the menu when it is created
+        const collapse = bootstrap.Collapse.getOrCreateInstance(menu, { toggle: false });
 
-        /*
-         * بنجيب نسخة Bootstrap Collapse الخاصة بالقائمة.
-         *
-         * toggle: false:
-         * يمنع فتح أو إغلاق القائمة تلقائيًا أثناء إنشاء الـ Instance.
-         */
-        const collapse = bootstrap.Collapse.getOrCreateInstance(menu, {
-            toggle: false
-        });
-
-        /*
-         * بنضيف Event Listener لكل لينك.
-         * لو قائمة الموبايل مفتوحة، بنقفلها بعد الضغط.
-         */
         menu.querySelectorAll('.nav-link').forEach((link) => {
-
             link.addEventListener('click', () => {
-
                 if (menu.classList.contains('show')) {
                     collapse.hide();
                 }
-
             });
-
         });
-
     }
 
 
-    // =========================================
-    // 3. Special Items Modal
-    // =========================================
+    // 3. Bootstrap form validation
 
-    const itemModal = document.getElementById('itemModal');
-
-    if (itemModal) {
-
-        /*
-         * show.bs.modal:
-         * Event من Bootstrap بيشتغل قبل ظهور الـ Modal.
-         */
-        itemModal.addEventListener('show.bs.modal', (event) => {
-
-            // العنصر اللي المستخدم ضغط عليه لفتح الـ Modal.
-            const trigger = event.relatedTarget;
-
-            // بنجيب صورة المنتج.
-            const cardImg = trigger.closest('figure').querySelector('img');
-
-            // بنجيب صورة الـ Modal.
-            const modalImg = itemModal.querySelector('.modal-body img');
-
-            // بنجيب عنوان المنتج.
-            itemModal.querySelector('.modal-title').textContent =
-                trigger.closest('figcaption').querySelector('h5').textContent;
-
-            // بننسخ بيانات الصورة.
-            modalImg.src = cardImg.src;
-            modalImg.alt = cardImg.alt;
-
-            // بنضيف وصف المنتج داخل الـ Modal.
-            itemModal.querySelector('.modal-body p').textContent =
-                trigger.dataset.description;
-
-        });
-
-    }
-
-
-    // =========================================
-    // 4. Bootstrap Form Validation
-    // =========================================
-
-    /*
-     * بنجيب كل Forms اللي عندها class اسمها needs-validation.
-     */
     document.querySelectorAll('.needs-validation').forEach((form) => {
-
-        // بنراقب حدث إرسال الـ Form.
         form.addEventListener('submit', (event) => {
-
-            // بنتأكد إن البيانات المدخلة صحيحة.
             if (!form.checkValidity()) {
-
-                // منع إرسال الـ Form لو البيانات غير صحيحة.
                 event.preventDefault();
-
-                // منع انتقال الحدث للعناصر الأب.
                 event.stopPropagation();
-
             }
 
-            // Bootstrap بيستخدم الكلاس ده لعرض حالة التحقق.
+            // Bootstrap uses this class to show the validation messages
             form.classList.add('was-validated');
-
         });
-
     });
 
 });

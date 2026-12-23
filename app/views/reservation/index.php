@@ -12,7 +12,7 @@
   <!-- Same stylesheets as the home page, plus the styles for this page -->
   <link href="assets/css/fonts.css" rel="stylesheet">
   <link href="assets/css/bootstrap.min.css" rel="stylesheet">
-  <link href="assets/css/icons.css" rel="stylesheet">
+  <link href="assets/css/all.min.css" rel="stylesheet">
   <link href="assets/css/styles.css" rel="stylesheet">
   <link href="assets/css/reservation.css" rel="stylesheet">
   <link href="assets/css/cart.css" rel="stylesheet">
@@ -38,6 +38,13 @@
               <button type="button" class="btn btn-cart" id="cart-button" data-bs-toggle="collapse" data-bs-target="#cart" aria-expanded="false" aria-controls="cart">
                 Cart <span class="badge" id="cart-count">0</span>
               </button>
+            </li>
+            <li class="nav-item">
+              <?php if (isset($_SESSION['customer'])): ?>
+                <a class="nav-link" href="index.php?page=logout">Logout</a>
+              <?php else: ?>
+                <a class="nav-link" href="index.php?page=login">Login</a>
+              <?php endif; ?>
             </li>
           </ul>
         </div>

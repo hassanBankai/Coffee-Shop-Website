@@ -33,6 +33,7 @@
       <div class="col-lg-5">
         <form id="checkout-form" method="post" action="index.php?page=cart" class="needs-validation" novalidate>
           <h2>Your Details</h2>
+          <p class="small text-muted">Filled in from your account. Changes are saved to your account.</p>
           <input type="hidden" name="items" id="cart-items-input">
 
           <div class="mb-3">

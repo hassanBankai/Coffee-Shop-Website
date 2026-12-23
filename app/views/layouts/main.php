@@ -39,11 +39,13 @@ $isCartPage = isset($_GET['page']) && $_GET['page'] === 'cart';
         <link rel="stylesheet" href="/Coffee-Shop-Website/public/assets/css/auth.css">
     <?php endif; ?>
 
+    <!-- Self-hosted fonts (Open Sans, Raleway) on every page -->
+    <link rel="stylesheet" href="/Coffee-Shop-Website/public/assets/css/fonts.css">
+
     <?php
-    // Load the fonts and cart CSS only on the Cart page
+    // Load the cart CSS only on the Cart page
     if ($isCartPage):
     ?>
-        <link rel="stylesheet" href="/Coffee-Shop-Website/public/assets/css/fonts.css">
         <link rel="stylesheet" href="/Coffee-Shop-Website/public/assets/css/cart.css">
     <?php endif; ?>
 

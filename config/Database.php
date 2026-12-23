@@ -10,6 +10,9 @@ class Database
  {
   if (self::$connection === null) // is the same dataType and value 
   {
+   // Throw an exception on any MySQL error (the default differs between PHP versions)
+   mysqli_report(MYSQLI_REPORT_ERROR | MYSQLI_REPORT_STRICT);
+
    self::$connection = mysqli_connect(
     self::HOST,
     self::USERNAME,

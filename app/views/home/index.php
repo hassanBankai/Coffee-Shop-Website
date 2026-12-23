@@ -1,26 +1,3 @@
-<!DOCTYPE html>
-<html lang="en">
-<head>
-  <meta charset="utf-8">
-  <meta name="viewport" content="width=device-width, initial-scale=1">
-  <meta name="description" content="Our coffee shop serves fresh coffee, homemade tea and delicious cakes. Come say hello and reserve a table.">
-  <meta name="author" content="khaled">
-  <meta name="theme-color" content="#e89a2f">
-  <title>Welcome to our Coffee Shop</title>
-
-  <link href="/Coffee-Shop-Website/public/assets/img/favicon.png" rel="icon">
-
-  <!-- Self-hosted fonts (Open Sans, Raleway) -->
-  <link href="/Coffee-Shop-Website/public/assets/css/fonts.css" rel="stylesheet">
-
-  <!-- Bootstrap 5.3 core CSS -->
-  <link href="/Coffee-Shop-Website/public/assets/css/bootstrap.min.css" rel="stylesheet">
-
-  <!-- Icons and custom CSS -->
-  <link href="/Coffee-Shop-Website/public/assets/css/icons.css" rel="stylesheet">
-  <link href="/Coffee-Shop-Website/public/assets/css/styles.css" rel="stylesheet">
-</head>
-<body data-bs-spy="scroll" data-bs-target="#navbar-main" data-bs-root-margin="0px 0px -40%">
   <a class="visually-hidden-focusable skip-link" href="#main">Skip to content</a>
 
   <!-- ==== HEADERWRAP ==== -->
@@ -122,7 +99,7 @@
         <div class="row">
 
             <?php foreach ($products as $product): ?>
-<!--htmlspecialchars ==> it helps protect against Cross-Site Scripting (XSS) attacks. -->
+                <?php $modalId = 'item-modal-' . (int) $product['id']; ?>
                 <div class="col-md-4">
                     <div class="grid overlay">
                         <figure>
@@ -136,17 +113,9 @@
                             >
 
                             <figcaption>
-                                <h5>
-                                    <?php echo htmlspecialchars($product['name']); ?>
-                                </h5>
+                                <h5><?php echo htmlspecialchars($product['name']); ?></h5>
 
-                                <button
-                                    type="button"
-                                    class="btn btn-details"
-                                    data-bs-toggle="modal"
-                                    data-bs-target="#itemModal"
-                                    data-description="<?php echo htmlspecialchars($product['description'], ENT_QUOTES, 'UTF-8'); ?>"
-                                >
+                                <button type="button" class="btn btn-details" data-bs-toggle="modal" data-bs-target="#<?php echo $modalId; ?>">
                                     More Details
                                 </button>
                             </figcaption>
@@ -154,6 +123,21 @@
                     </div>
                 </div>
 
+                <!-- Details of this product, filled by PHP from the database -->
+                <div class="modal fade" id="<?php echo $modalId; ?>" tabindex="-1" aria-labelledby="<?php echo $modalId; ?>-label" aria-hidden="true">
+                    <div class="modal-dialog">
+                        <div class="modal-content">
+                            <div class="modal-header">
+                                <h4 class="modal-title" id="<?php echo $modalId; ?>-label"><?php echo htmlspecialchars($product['name']); ?></h4>
+                                <button type="button" class="btn-close btn-close-white" data-bs-dismiss="modal" aria-label="Close"></button>
+                            </div>
+                            <div class="modal-body">
+                                <img class="img-fluid mb-3" src="/Coffee-Shop-Website/public/assets/img/portfolio/<?php echo htmlspecialchars($product['image_name']); ?>" alt="<?php echo htmlspecialchars($product['name']); ?>">
+                                <p class="mb-0"><?php echo htmlspecialchars($product['description'] ?? ''); ?></p>
+                            </div>
+                        </div>
+                    </div>
+                </div>
             <?php endforeach; ?>
 
         </div>
@@ -261,6 +245,9 @@
 
                   <?php endif; ?>
 
+            <?php if (!empty($errors)): ?>
+              <div class="alert alert-danger" role="alert"><?php echo htmlspecialchars(implode(' ', $errors)); ?></div>
+            <?php endif; ?>
             <form id="contact-form" class="form" method="post" action="" novalidate>
               <div class="row g-3">
                 <div class="col-12">
@@ -306,24 +293,3 @@
 
   
 
-  <!-- ==== ITEM DETAILS MODAL (one shared modal, filled from the clicked card by custom-scripts.js) ==== -->
-  <div class="modal fade" id="itemModal" tabindex="-1" aria-labelledby="itemModalLabel" aria-hidden="true">
-    <div class="modal-dialog">
-      <div class="modal-content">
-        <div class="modal-header">
-          <h4 class="modal-title" id="itemModalLabel"></h4>
-          <button type="button" class="btn-close btn-close-white" data-bs-dismiss="modal" aria-label="Close"></button>
-        </div>
-        <div class="modal-body">
-          <img class="img-fluid mb-3" src="" alt="">
-          <p class="mb-0"></p>
-        </div>
-      </div>
-    </div>
-  </div>
-
-  <!-- Bootstrap 5.3 bundle (includes Popper) and site scripts -->
-  <script src="/Coffee-Shop-Website/public/assets/js/bootstrap.bundle.min.js"></script>
-  <script src="/Coffee-Shop-Website/public/assets/js/custom-scripts.js"></script>
-</body>
-</html>

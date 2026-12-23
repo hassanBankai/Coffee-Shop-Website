@@ -11,23 +11,18 @@ class FeedbackModel
         $this->db = Database::connect();
     }
 
+    // Saves a feedback message. Returns true on success
     public function save($name, $email, $message)
-{
-    $query = "INSERT INTO feedback (name, email, message)
-              VALUES (?, ?, ?)";
+    {
+        $stmt = mysqli_prepare($this->db, "INSERT INTO feedback (name, email, message) VALUES (?, ?, ?)");
+        if (!$stmt) {
+            return false;
+        }
 
-    $stmt = mysqli_prepare($this->db, $query);
+        mysqli_stmt_bind_param($stmt, "sss", $name, $email, $message);
+        $result = mysqli_stmt_execute($stmt);
+        mysqli_stmt_close($stmt);
 
-    if (!$stmt) {
-        return false;
+        return $result;
     }
-
-    mysqli_stmt_bind_param($stmt, "sss", $name, $email, $message);// ربط القيم بال placeholder ???
-
-    $result = mysqli_stmt_execute($stmt); // عملية التنفيذ
-
-    mysqli_stmt_close($stmt);      // اغلاق ال statement
-
-    return $result;
-}
 }
